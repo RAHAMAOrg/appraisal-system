@@ -20067,11 +20067,23 @@ function StoryReviewDetail(_ref191) {
   }, "The website cannot show photos from a Drive link. Pick one photo there, save it to your phone or computer, and add it below.")), newPhoto && newPhoto.preview ? React.createElement("img", {
     src: newPhoto.preview,
     alt: "New story photo",
-    className: "w-full max-h-96 object-cover rounded-xl mb-3"
+    className: "rounded-xl mb-3",
+    style: {
+      width: '100%',
+      maxHeight: '75vh',
+      objectFit: 'contain',
+      background: '#f3f4f6'
+    }
   }) : photoUrl && React.createElement("img", {
     src: photoUrl,
     alt: "Story photo",
-    className: "w-full max-h-96 object-cover rounded-xl mb-3"
+    className: "rounded-xl mb-3",
+    style: {
+      width: '100%',
+      maxHeight: '75vh',
+      objectFit: 'contain',
+      background: '#f3f4f6'
+    }
   }), canEdit && (s.photo_drive_url || !s.photo_path) && React.createElement("div", {
     className: "mb-3"
   }, React.createElement(PhotoField, {
@@ -20892,7 +20904,13 @@ function NewsPhoto(_ref206) {
   return url ? React.createElement("img", {
     src: url,
     alt: "",
-    className: "w-full max-h-80 object-cover rounded-xl"
+    className: "rounded-xl",
+    style: {
+      width: '100%',
+      maxHeight: '75vh',
+      objectFit: 'contain',
+      background: '#f3f4f6'
+    }
   }) : null;
 }
 var PortalBack = function PortalBack(_ref208) {
