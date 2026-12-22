@@ -15839,7 +15839,7 @@ function DeadlineSettings(_ref143) {
   }, []);
   var save = function () {
     var _ref144 = _asyncToGenerator(_regeneratorRuntime().mark(function _callee72() {
-      var r;
+      var r, back, ok;
       return _regeneratorRuntime().wrap(function _callee72$(_context73) {
         while (1) switch (_context73.prev = _context73.next) {
           case 0:
@@ -15857,12 +15857,23 @@ function DeadlineSettings(_ref143) {
             });
           case 3:
             r = _context73.sent;
-            if (r.ok) {
+            _context73.next = 6;
+            return fetch("".concat(SB, "/rest/v1/review_cycle_settings?id=eq.1&select=deadline,override_open"), {
+              headers: H
+            }).then(function (x) {
+              return x.ok ? x.json() : [];
+            })["catch"](function () {
+              return [];
+            });
+          case 6:
+            back = _context73.sent;
+            ok = r.ok && back[0] && (back[0].deadline || '') === (deadline || '') && !!back[0].override_open === !!overrideOpen;
+            if (ok) {
               notify('Deadline settings saved');
               load();
-            } else notify('Failed to save', 'error');
+            } else notify('The deadline was not saved', 'error');
             setBusy(false);
-          case 6:
+          case 10:
           case "end":
             return _context73.stop();
         }
@@ -22766,7 +22777,7 @@ function tsBuildRows(month, uid, data, edits) {
     }
     var rem = a && a.status === 'remote';
     var hol = !weekend && phName(d);
-    var type = a && tr.length ? rem ? 'Remote + field' : 'Office + field' : a ? rem ? 'Remote' : 'Office' : tr.length ? 'Field' : weekend ? 'Weekend' : hol ? 'Public holiday' : l && l.leave_type === 'Work From Home' ? 'Remote' : l ? 'Leave' + (l.leave_type ? " (".concat(l.leave_type, ")") : '') : d > today ? 'Upcoming' : 'No record';
+    var type = a && tr.length ? rem ? 'Remote + field' : 'Office + field' : a ? rem ? 'Remote' : 'Office' : tr.length ? 'Field' : weekend ? 'Weekend' : hol ? 'Public holiday' : l && l.leave_type === 'Work From Home' ? d > today ? 'Upcoming' : 'No record' : l ? 'Leave' + (l.leave_type ? " (".concat(l.leave_type, ")") : '') : d > today ? 'Upcoming' : 'No record';
     return {
       date: d,
       day: TS_DAY[wd],
@@ -33901,7 +33912,7 @@ function LeaveRequest(_ref382) {
     value: ""
   }, "Select type"), React.createElement("option", null, "Annual Leave"), React.createElement("option", null, "Sick Leave"), React.createElement("option", null, "Bereavement Leave"), React.createElement("option", null, "Work From Home"), React.createElement("option", null, "Official Duty"), React.createElement("option", null, "Late Arrival"), React.createElement("option", null, "Early Closing")), type === 'Work From Home' && React.createElement("p", {
     className: "text-xs text-gray-500 -mt-2"
-  }, "Work from home is not leave. Approved days show on your timesheet as Remote working days; add what you did each day. It does not reduce your annual leave."), type === 'Bereavement Leave' && React.createElement("p", {
+  }, "Work from home is not leave. On each approved day, open the Staff Portal and write what you did: that is what records the day on your timesheet. A day with nothing recorded shows as No record. It does not reduce your annual leave."), type === 'Bereavement Leave' && React.createElement("p", {
     className: "text-xs text-gray-500 -mt-2"
   }, "Bereavement leave follows the Personnel Policy and does not reduce your annual leave."), React.createElement("input", {
     type: "date",
