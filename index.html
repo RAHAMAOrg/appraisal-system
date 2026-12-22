@@ -23711,7 +23711,8 @@ function TimesheetAdmin(_ref248) {
     onBack = _ref248.onBack,
     team = _ref248.team,
     isEd = _ref248.isEd,
-    tabCounts = _ref248.tabCounts;
+    tabCounts = _ref248.tabCounts,
+    coverOnly = _ref248.coverOnly;
   var _useState671 = useState(function () {
       var d = new Date();
       d.setDate(1);
@@ -23745,9 +23746,9 @@ function TimesheetAdmin(_ref248) {
       try {
         var v = sessionStorage.getItem('rp_ts_view');
         sessionStorage.removeItem('rp_ts_view');
-        return !team && v ? v : 'ts';
+        return coverOnly ? 'pay' : !team && v ? v : 'ts';
       } catch (e) {
-        return 'ts';
+        return coverOnly ? 'pay' : 'ts';
       }
     }),
     _useState684 = _slicedToArray(_useState683, 2),
@@ -23917,7 +23918,7 @@ function TimesheetAdmin(_ref248) {
     className: "flex flex-wrap justify-between items-end gap-3"
   }, React.createElement("div", null, React.createElement("h1", {
     className: "text-2xl font-extrabold"
-  }, team ? 'Team Timesheets' : 'Timesheets'), React.createElement("p", {
+  }, team ? 'Team Timesheets' : coverOnly ? 'Timesheet Cover Pages' : 'Timesheets'), React.createElement("p", {
     className: "text-sm text-gray-500 mt-1"
   }, team ? 'Approve and sign your team\'s timesheets, or return them with a note.' : view === 'pay' ? user.role === 'supervisor' || isEd ? 'A cover page for each approved timesheet. HR records attendance and deductions and signs; you see the salary and net pay and approve.' : 'A cover page for each approved timesheet: record the days of absence to deduct and any other deductions, sign, and send to the BO / ED.' : view === 'sal' ? 'Each person\'s agreed monthly salary as budgeted, where it is charged, and fixed deductions.' : 'Every staff member\'s timesheet for the month. Not-yet-submitted sheets show what the portal has so far.')), view !== 'sal' && React.createElement("input", {
     type: "month",
@@ -23926,7 +23927,7 @@ function TimesheetAdmin(_ref248) {
       return setMonth(e.target.value);
     },
     className: "px-3 py-2 border-2 border-gray-200 rounded-xl text-sm font-medium"
-  })), !team && React.createElement("div", {
+  })), !team && !coverOnly && React.createElement("div", {
     className: "flex flex-wrap gap-1 mt-4 bg-gray-100 rounded-xl p-1 w-fit"
   }, [['ts', 'Timesheets'], ['pay', 'Cover pages']].concat(_toConsumableArray(user.role === 'supervisor' || isEd ? [['sal', 'Agreed salaries']] : [])).map(function (_ref250) {
     var _ref251 = _slicedToArray(_ref250, 2),
@@ -24444,7 +24445,7 @@ function PayCoverDetail(_ref258) {
     className: "px-4 py-2 rounded-xl font-semibold text-sm bg-gray-100 hover:bg-gray-200"
   }, React.createElement("i", {
     className: "fas fa-print mr-2"
-  }), "Print with timesheet"))), boed ? React.createElement("p", {
+  }), boed ? 'Print with timesheet' : 'Print'))), boed ? React.createElement("p", {
     className: "text-xs font-bold text-blue-700 mt-2"
   }, React.createElement("i", {
     className: "fas fa-lock mr-1"
@@ -24452,7 +24453,7 @@ function PayCoverDetail(_ref258) {
     className: "text-xs text-gray-500 mt-2"
   }, React.createElement("i", {
     className: "fas fa-lock mr-1"
-  }), "You record attendance and deductions. The BO / ED adds the salary and net pay when approving."), boed && x.salary_set === false && React.createElement("p", {
+  }), "You record absence days and deductions from the totals below. The BO / ED sees the timesheet itself and adds the salary and net pay when approving."), boed && x.salary_set === false && React.createElement("p", {
     className: "text-xs font-bold text-amber-700 mt-1"
   }, "No agreed salary set yet for ", x.name, ": set it under Agreed salaries before approving.")), c && c.status === 'returned' && React.createElement("div", {
     className: "bg-red-50 border border-red-200 rounded-2xl p-4 mb-4 text-sm"
@@ -24897,7 +24898,7 @@ function PayCovers(_ref268) {
     className: "px-4 py-2 rounded-xl font-semibold text-sm bg-gray-100 hover:bg-gray-200 disabled:opacity-50"
   }, React.createElement("i", {
     className: "fas fa-print mr-2"
-  }), "Print approved, with timesheets (", approved.length, ")")), boed && approved.length > 0 && React.createElement("div", {
+  }), boed ? 'Print approved, with timesheets' : 'Print approved cover pages', " (", approved.length, ")")), boed && approved.length > 0 && React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-3 gap-2 mb-3"
   }, [['Agreed salaries (approved)', tot('gross')], ['Deductions', tot('total_deductions')], ['Net pay', tot('net')]].map(function (_ref271) {
     var _ref272 = _slicedToArray(_ref271, 2),
@@ -28616,6 +28617,7 @@ function StaffPortal(_ref331) {
   });
   var isHead = !isSup && myTeam.length > 0;
   var hrAccess = isSup ? 'supervisor' : flags.is_hr ? 'hr' : flags.is_ed ? 'ed' : null;
+  var boOrEd = isSup || !!flags.is_ed;
   var isSec = !!user.is_security || flags.is_security;
   var isMne = !!user.is_mne || flags.is_mne;
   var secAccess = isSup || isSec;
@@ -28836,7 +28838,7 @@ function StaffPortal(_ref331) {
                 }
               });
             }
-            if (!hrAccess) {
+            if (!boOrEd) {
               _context143.next = 50;
               break;
             }
@@ -28847,7 +28849,7 @@ function StaffPortal(_ref331) {
           case 15:
             cs = _context143.sent;
             ca = Array.isArray(cs) ? cs : [];
-            if (!(hrAccess === 'ed')) {
+            if (!(!isSup && flags.is_ed)) {
               _context143.next = 26;
               break;
             }
@@ -28873,10 +28875,10 @@ function StaffPortal(_ref331) {
             na = isSup ? ca.filter(function (x) {
               return x.status === 'awaiting_approval' && String(x.user_id) !== String(user.id);
             }).length : 0;
-            ne = hrAccess === 'ed' ? ca.filter(function (x) {
+            ne = !isSup && flags.is_ed ? ca.filter(function (x) {
               return String(x.user_id) !== String(user.id) && (x.status === 'awaiting_ed' || conEdPending(x, eds));
             }).length : 0;
-            nr = hrAccess === 'hr' || isSup ? ca.filter(function (x) {
+            nr = isSup ? ca.filter(function (x) {
               return x.status === 'returned';
             }).length : 0;
             goC = function goC() {
@@ -28884,7 +28886,7 @@ function StaffPortal(_ref331) {
               setScreen('contracts');
             };
             nEnd = 0;
-            if (!(isSup || hrAccess === 'ed')) {
+            if (!(isSup || !isSup && flags.is_ed)) {
               _context143.next = 46;
               break;
             }
@@ -29729,6 +29731,7 @@ function StaffPortal(_ref331) {
           user: user,
           notify: notify,
           access: hrAccess,
+          seesContracts: boOrEd,
           onBack: toHr
         });
       case 'quarterly':
@@ -29744,6 +29747,7 @@ function StaffPortal(_ref331) {
       case 'timesheets':
         return React.createElement(TimesheetAdmin, {
           user: user,
+          coverOnly: !boOrEd,
           isEd: !!flags.is_ed,
           notify: notify,
           onBack: toHr,
@@ -29784,14 +29788,14 @@ function StaffPortal(_ref331) {
           onBack: toHr
         });
       case 'contracts':
-        return React.createElement(Contracts, {
+        return boOrEd ? React.createElement(Contracts, {
           user: user,
           notify: notify,
-          canDraft: hrAccess === 'hr' || isSup,
+          canDraft: isSup,
           canApprove: isSup,
-          canConcur: hrAccess === 'ed',
+          canConcur: !isSup,
           onBack: toHr
-        });
+        }) : null;
     }
     if (isSup) switch (screen) {
       case 'appraisalqueue':
@@ -29978,9 +29982,9 @@ function StaffPortal(_ref331) {
     k: 'timesheets',
     icon: 'fa-calendar-days',
     g: G.teal,
-    t: 'Timesheets',
-    s: isSup ? 'Approve timesheets, cover pages and the month' : 'All staff timesheets, cover pages & monthly download',
-    b: (counts.tsWaiting || 0) + (counts.payWait || 0)
+    t: boOrEd ? 'Timesheets' : 'Timesheet Cover Pages',
+    s: isSup ? 'Approve timesheets, cover pages and the month' : boOrEd ? 'All staff timesheets, cover pages & monthly download' : 'Absence days and deductions for each approved timesheet',
+    b: (boOrEd ? counts.tsWaiting || 0 : 0) + (counts.payWait || 0)
   }, {
     k: 'leaveadmin',
     icon: 'fa-plane',
@@ -30013,12 +30017,12 @@ function StaffPortal(_ref331) {
     g: G.sky,
     t: 'Staff Profiles',
     s: 'Personnel details & emergency contacts'
-  }, {
+  }, boOrEd && {
     k: 'contracts',
     icon: 'fa-file-contract',
     g: G.emerald,
     t: 'Contracts & Renewals',
-    s: hrAccess === 'ed' ? 'Review and sign contract letters' : 'Renewals and contract changes from appraisal findings',
+    s: !isSup ? 'Review and sign contract letters' : 'Renewals and contract changes from appraisal findings',
     b: counts.contractsAct
   }, {
     k: 'policies',
@@ -30148,7 +30152,7 @@ function StaffPortal(_ref331) {
     b: (hrAccess ? 0 : counts.exits || 0) + (counts.teamLeave || 0) + (counts.teamQueue || 0) + (counts.tsWaiting || 0)
   }, hrAccess && {
     t: 'HR Portal',
-    s: 'Performance, attendance, timesheets, leave, profiles & policies',
+    s: boOrEd ? 'Performance, attendance, timesheets, leave, profiles & policies' : 'Performance, attendance, leave, profiles & policies',
     icon: 'fa-people-group',
     g: G.violet,
     go: function go() {
@@ -30581,7 +30585,8 @@ var hrFlagFor = function hrFlagFor(hist) {
   return 'ontrack';
 };
 function HRDashboard(_ref347) {
-  var user = _ref347.user,
+  var seesContracts = _ref347.seesContracts,
+    user = _ref347.user,
     notify = _ref347.notify,
     onBack = _ref347.onBack,
     access = _ref347.access;
@@ -30756,12 +30761,12 @@ function HRDashboard(_ref347) {
       return setTab('performance');
     }
   });
-  if (tab === 'contracts') return React.createElement(Contracts, {
+  if (tab === 'contracts' && seesContracts) return React.createElement(Contracts, {
     user: user,
     notify: notify,
-    canDraft: access === 'hr' || access === 'supervisor',
+    canDraft: access === 'supervisor',
     canApprove: access === 'supervisor',
-    canConcur: access === 'ed',
+    canConcur: access !== 'supervisor',
     onBack: function onBack() {
       return setTab('performance');
     }
@@ -30933,7 +30938,7 @@ function HRDashboard(_ref347) {
       return _ref349.apply(this, arguments);
     };
   }();
-  var tabs = [['performance', 'Performance', 'fa-chart-line'], ['promotions', "Recommendations".concat(pendingRecs ? " (".concat(pendingRecs, ")") : ''), 'fa-user-check'], ['contracts', 'Contracts', 'fa-file-contract'], ['profiles', 'Staff Profiles', 'fa-id-badge'], ['policies', 'Policies', 'fa-file-shield']];
+  var tabs = [['performance', 'Performance', 'fa-chart-line'], ['promotions', "Recommendations".concat(pendingRecs ? " (".concat(pendingRecs, ")") : ''), 'fa-user-check']].concat(_toConsumableArray(seesContracts ? [['contracts', 'Contracts', 'fa-file-contract']] : []), [['profiles', 'Staff Profiles', 'fa-id-badge'], ['policies', 'Policies', 'fa-file-shield']]);
   return React.createElement("div", {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
