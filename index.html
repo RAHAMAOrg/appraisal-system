@@ -77,6 +77,16 @@
 </style>
 <!-- RAHAMA shared look (dates d/m/yy, readable text, tables as cards on phones, short page intros, loading outlines) -->
 <style id="rp-ui-css">
+/* One look for every page: titles, section titles, buttons, tabs, links */
+#root h1.text-xl,#root h1.text-2xl:not(.mt-5){font-size:24px!important;line-height:32px!important;font-weight:800!important}
+#root h1.text-gray-800,#root h2.text-gray-800,#root h3.text-gray-800{color:#17251E!important}
+#root h1.text-xl+p,#root h1.text-2xl:not(.mt-5)+p{font-size:14px!important;line-height:1.5!important;color:#4B5A52!important}
+#root h2:not(.uppercase){font-size:18px!important;line-height:28px!important;font-weight:700!important}
+#root h3:not(.uppercase):not(.text-sm){font-size:16px!important;line-height:24px!important;font-weight:700!important}
+#root button.text-blue-600,#root button.text-blue-700,#root a.text-blue-600,#root a.text-blue-700,#root button.text-green-600{color:#1F6F4A!important}
+button.bg-green-600,button.bg-green-700,button.bg-blue-600,button.bg-blue-700,button[style*="8, 145, 178"],button[style*="139, 92, 246"]{background:#173D2B!important;color:#fff}
+button.bg-green-600:hover,button.bg-green-700:hover,button.bg-blue-600:hover,button.bg-blue-700:hover,button[style*="8, 145, 178"]:hover,button[style*="139, 92, 246"]:hover{background:#1F5A3F!important}
+#root button [style*="139, 92, 246"]{background:#173D2B!important}
 /* Readable small text */
 .text-xs{font-size:13px!important;line-height:1.4!important}
 .text-gray-400{color:#5B6B62!important}.text-gray-500{color:#4B5A52!important}
@@ -138,7 +148,20 @@ header{background:var(--g);color:#fff;padding:22px 0 0}header h1{color:#fff;font
 .olds{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 34px}.olds h4{margin:0;font-size:16px;color:var(--g)}.olds ul{list-style:none;padding:0;margin:6px 0 10px}.olds li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px}.olds li b{color:var(--g);font-size:18px}.olds small{display:block}
 .msg{padding:12px 16px;border-radius:10px;margin-bottom:14px;font-weight:600;font-size:15px}.msg.good{background:#DCEFE3;color:#173D2B}.msg.bad{background:#FDE2DC;color:#9A2A12}
 .me td input{width:110px;border:1px solid #B7D3C3;border-radius:7px;padding:7px 9px;font-size:16px;min-height:40px;background:#fff;color:inherit}textarea{width:100%;border:1px solid #B7D3C3;border-radius:9px;padding:10px 12px;font:inherit;font-size:16px;min-height:76px;background:#fff;color:inherit;margin-top:5px}.act{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}.btn.red{color:#9A2A12;border-color:#E7B7AC}.btn:disabled{opacity:.5}.sw{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:14px 0;font-size:15px}.sw input{width:22px;height:22px;flex:none;accent-color:#137547}select{border:1px solid #B7D3C3;border-radius:9px;padding:6px 12px;min-height:40px;background:#fff;color:#17251E}
-`+'</style>'+`<div class="root"><header><div class="wrap"><h1>Data Bank</h1><p class="sub">Our work in plain words. Each number comes with a sentence you can copy, and a colour that says if you may publish it.</p><p class="sub" style="font-size:14px"><label>Year <select id="year" style="margin:0 10px 0 6px"></select></label><span id="asof"></span></p><nav class="tabs" id="tabs"></nav></div></header><main class="wrap"><div id="msg" role="status"></div><section id="v-home"><div class="key"><span class="k"><span class="pill ok">✅ Ready to publish</span><b id="nOk"></b></span><span class="k"><span class="pill wait">🟡 Draft only, still being checked</span><b id="nWait"></b></span><span class="k"><span class="pill stop">⛔ Do not use</span><b id="nStop"></b></span></div>
+/* same look as the other portal pages */
+.bk{border:0;background:none;padding:0;color:#1F6F4A;font-weight:600;font-size:14px;margin-bottom:4px;min-height:44px}.bk:hover{text-decoration:underline}
+.root{background:transparent;border-radius:0;overflow:visible;font-size:14px;line-height:1.5;color:#17251E;--ink:#17251E}
+.wrap{max-width:none;padding:0}main.wrap{padding-top:24px;padding-bottom:32px}
+header{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 3px rgba(23,61,43,.08);padding:22px 24px}
+header h1{color:var(--ink);font-size:24px;font-weight:800;line-height:1.2}header .sub{color:#4B5A52;font-size:14px;max-width:none;margin-top:4px}header label{color:#4B5A52}
+.tabs{flex-wrap:wrap;overflow:visible;gap:8px;margin-top:16px}.tabs button,.tabs button.on{border-radius:10px;font-size:14px;font-weight:600;padding:9px 14px}.tabs button{background:#F3F8F5;color:#173D2B}.tabs button.on{background:var(--g);color:#fff}
+.card{border-radius:16px;box-shadow:0 1px 3px rgba(23,61,43,.06)}
+h2{font-size:18px;font-weight:700;color:var(--ink)}h3,.goal h3,.ch h3,.olds h4,.g3 h4{font-size:16px;font-weight:700;color:var(--ink)}.kh{font-size:16px;font-weight:700;color:var(--ink)}
+.heads b{font-size:30px;font-weight:800;color:var(--ink)}.heads .s{font-size:14px}.it>button b,.olds li b,.pr li b{font-weight:800;color:var(--ink)}.olds li,.sw,.msg,.todo{font-size:14px}.say q{font-size:16px}
+.paper{font-size:16px}.paper h2{font-size:28px}.paper h3{font-size:20px}.paper h4{color:var(--ink)}
+.btn,.tabs button,.tabs button.on,select,.bar2 input,textarea,.me td input,.say,.todo,.msg{border-radius:12px}.pr h3{font-size:18px}.pr li b{font-size:18px}.paper h4{font-size:16px}
+@media(max-width:620px){header{padding:18px 16px}.heads b{font-size:24px}}
+`+'</style>'+`<div class="root"><header><div class="wrap"><button type="button" class="bk" id="bk">←&nbsp; Back</button><h1>Data Bank</h1><p class="sub">Our work in plain words. Each number comes with a sentence you can copy, and a colour that says if you may publish it.</p><p class="sub" style="font-size:14px"><label>Year <select id="year" style="margin:0 10px 0 6px"></select></label><span id="asof"></span></p><nav class="tabs" id="tabs"></nav></div></header><main class="wrap"><div id="msg" role="status"></div><section id="v-home"><div class="key"><span class="k"><span class="pill ok">✅ Ready to publish</span><b id="nOk"></b></span><span class="k"><span class="pill wait">🟡 Draft only, still being checked</span><b id="nWait"></b></span><span class="k"><span class="pill stop">⛔ Do not use</span><b id="nStop"></b></span></div>
 <div class="bar2" id="pf" style="margin:0"></div><p class="sm" style="margin:12px 0 0"><label>Project <select id="pjs" style="margin-left:6px"></select></label></p><div class="goal" id="goal"></div><div class="heads" id="heads"></div>
 <div class="ch">
 <div class="card" data-p="*"><h3>🗣️ What people came to most</h3><p class="d">Number of visits to our talks and sessions. One person may come many times.</p><div class="hb" id="c1"></div></div>
@@ -151,6 +174,7 @@ header{background:var(--g);color:#fff;padding:22px 0 0}header h1{color:#fff;font
 </div><div id="tip" hidden></div></section><section id="v-find" hidden><h2>Find a number</h2><div class="bar2" id="themes"></div><div class="bar2"><input id="q" type="search" aria-label="Search the numbers" placeholder="Search, for example: cooking, girls, clinic"></div><div id="list"></div></section><section id="v-place" hidden><h2>Where we work</h2><p class="mut"><span id="nP"></span> Choose one to see what happened there.</p><div class="pg"><div class="card l" id="pl"></div><div class="card pr" id="pr"></div></div></section><section id="v-report" hidden><h2>Annual impact report <span class="yr"></span></h2><p class="mut">Tick the numbers you want. The report writes itself in plain words. Then download it as Word and add your stories and photos.</p>
 <div class="card need"><h3>Before this report can go out</h3><ul id="need"></ul></div>
 <div class="rp"><div class="card c" id="pick"></div><div class="card paper"><div class="act" style="margin:0"><button type="button" class="btn on" id="wordR">⬇️ Download as Word</button><button type="button" class="btn" id="copyR">📋 Copy the text</button></div><div id="paper"></div></div></div></section><section id="v-kobo" hidden><h2>Kobo forms</h2><p class="mut" id="kI"></p><div class="act" id="kB"></div><div id="kL"></div><p class="sm mut" style="margin-top:18px">Only totals are brought in. Names, phone numbers, NINs, places on a map and written answers stay in Kobo.</p></section><section id="v-me" hidden class="me"><h2>Check and approve</h2><p class="mut" id="meI"></p><label class="card sw" id="solo"><input type="checkbox" id="soloC"><span><b>The M&amp;E team is in place</b><br><span class="mut">Leave this off for now: you check and approve by yourself. When M&amp;E is ready, switch it on. From then, M&amp;E checks and you approve, and nobody can approve a number they checked.</span></span></label><div class="bar2" id="meP"></div><div id="meL"></div></section></main></div>`;
+if(api.back)box.getElementById('bk').onclick=()=>api.back();
 const $=i=>box.getElementById(i),N=n=>Math.round(n).toLocaleString('en-NG'),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const day=d=>{const x=new Date(d);return x.getDate()+'/'+(x.getMonth()+1)+'/'+String(x.getFullYear()).slice(2)};
@@ -20174,11 +20198,11 @@ function FieldStories(_ref188) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-3xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6 mb-6"
   }, React.createElement(PortalBack, {
     onBack: onBack
-  }), React.createElement("div", {
-    className: "glass rounded-2xl p-6 mb-6"
-  }, React.createElement("h1", {
+  }), React.createElement("h1", {
     className: "text-xl font-bold"
   }, React.createElement("i", {
     className: "fas fa-feather-pointed text-orange-600 mr-2"
@@ -20315,11 +20339,11 @@ function StoryReview(_ref190) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-4xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6 mb-6"
   }, React.createElement(PortalBack, {
     onBack: onBack
-  }), React.createElement("div", {
-    className: "glass rounded-2xl p-6 mb-6"
-  }, React.createElement("h1", {
+  }), React.createElement("h1", {
     className: "text-xl font-bold"
   }, React.createElement("i", {
     className: "fas fa-newspaper text-violet-600 mr-2"
@@ -20640,12 +20664,12 @@ function StoryReviewDetail(_ref194) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-3xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6"
   }, React.createElement(PortalBack, {
     onBack: onBack,
     label: "Back to stories"
   }), React.createElement("div", {
-    className: "glass rounded-2xl p-6"
-  }, React.createElement("div", {
     className: "flex justify-between gap-3 mb-2"
   }, React.createElement("p", {
     className: "text-xs text-gray-500"
@@ -21472,12 +21496,12 @@ function JobAdverts(_ref208) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-5xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6 mb-6"
   }, React.createElement(PortalBack, {
     onBack: onBack,
     label: "Back"
   }), React.createElement("div", {
-    className: "glass rounded-2xl p-6 mb-6"
-  }, React.createElement("div", {
     className: "flex flex-wrap justify-between items-center gap-3"
   }, React.createElement("div", null, React.createElement("h1", {
     className: "text-2xl font-extrabold"
@@ -21634,12 +21658,12 @@ function WebsiteVisits(_ref214) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-5xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6 mb-6"
   }, React.createElement(PortalBack, {
     onBack: onBack,
     label: "Back"
-  }), React.createElement("div", {
-    className: "glass rounded-2xl p-6 mb-6"
-  }, React.createElement("h1", {
+  }), React.createElement("h1", {
     className: "text-2xl font-extrabold"
   }, "Website visits"), React.createElement("p", {
     className: "text-sm text-gray-500 mt-1"
@@ -21907,14 +21931,14 @@ function WebsiteNews(_ref216) {
       className: "min-h-screen p-4 md:p-8"
     }, React.createElement("div", {
       className: "max-w-3xl mx-auto"
-    }, React.createElement(PortalBack, {
+    }, React.createElement("div", {
+    className: "glass rounded-2xl p-6"
+  }, React.createElement(PortalBack, {
       onBack: function onBack() {
         return setOpen(null);
       },
       label: "Back to website news"
     }), React.createElement("div", {
-      className: "glass rounded-2xl p-6"
-    }, React.createElement("div", {
       className: "flex justify-between gap-3 mb-2"
     }, React.createElement("p", {
       className: "text-xs text-gray-500"
@@ -22010,11 +22034,11 @@ function WebsiteNews(_ref216) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-4xl mx-auto"
+  }, React.createElement("div", {
+    className: "glass rounded-2xl p-6 mb-6"
   }, React.createElement(PortalBack, {
     onBack: onBack
-  }), React.createElement("div", {
-    className: "glass rounded-2xl p-6 mb-6"
-  }, React.createElement("h1", {
+  }), React.createElement("h1", {
     className: "text-xl font-bold"
   }, React.createElement("i", {
     className: "fas fa-bullhorn text-blue-600 mr-2"
@@ -37986,6 +38010,7 @@ function DataBankScreen(props) {
     }
     try {
       window.mountDataBank(ref.current, {
+        back: props.onBack,
         rpc: function rpc(n, a) {
           return supabaseClient.rpc(n, a);
         },
@@ -38017,7 +38042,7 @@ function DataBankScreen(props) {
     className: "min-h-screen p-4 md:p-8"
   }, React.createElement("div", {
     className: "max-w-6xl mx-auto"
-  }, React.createElement(PortalBack, {
+  }, err && React.createElement(PortalBack, {
     onBack: props.onBack,
     label: "Back"
   }), err && React.createElement("div", {
