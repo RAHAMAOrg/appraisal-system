@@ -111,6 +111,164 @@
   button,a.btn,.btn,.action-btn{min-height:44px}
 }
 </style>
+<script id="databank-js">
+/* RAHAMA Data Bank screen. Kept apart from the rest of the portal, in its own frame of styles, so neither can break the other. */
+window.mountDataBank = (host, api) => {
+const box=host.shadowRoot||host.attachShadow({mode:'open'});box.innerHTML='<style>'+`
+:host{color-scheme:light;display:block;--g:#173D2B;--g2:#137547;--gold:#E9B949;--line:#E1E9E4;--mut:#4B5A52;--soft:#F3F8F5}
+*{box-sizing:border-box;min-width:0}.root{border-radius:18px;overflow:hidden;background:#F6F9F7;color:#17251E;font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0;color:var(--g)}p{margin:0}button,input,select{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px}.btn{border:1px solid #B7D3C3;background:#fff;color:var(--g);border-radius:9px;padding:9px 14px;font-weight:700;font-size:14px;min-height:44px}.btn.on{background:var(--g);color:#fff;border-color:var(--g)}
+.pill{display:inline-block;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700;white-space:nowrap}.ok{background:#DCEFE3;color:#173D2B}.wait{background:#FFF1D6;color:#7A4206}.stop{background:#FDE2DC;color:#9A2A12}
+b small{font-size:14px;font-weight:600;color:var(--mut)}.it b small,.pr b small{display:block;line-height:1.2}.mut{color:var(--mut)}.sm{font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--g);color:#fff;padding:22px 0 0}header h1{color:#fff;font-size:clamp(27px,4.4vw,40px)}header .sub{color:#D7E7DD;max-width:62ch;margin-top:8px}.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:20px}.tabs button{flex:none;border:0;background:transparent;color:#D7E7DD;padding:12px 16px;font-weight:700;border-radius:10px 10px 0 0;min-height:44px}.tabs button.on{background:#F6F9F7;color:var(--g)}main.wrap{padding-top:26px;padding-bottom:60px}
+.key{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 18px;font-size:14px;align-items:center}.key span.k{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.heads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.heads button{text-align:start;padding:15px 16px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;color:inherit}.heads b{font-size:31px;line-height:1.1;color:var(--g)}.heads .s{font-weight:600;font-size:15px;line-height:1.35}.heads .f{font-size:13px;color:var(--mut);margin-top:auto;padding-top:5px}.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ch>.card{padding:18px 20px}.ch h3{font-size:18px}.ch .d{font-size:14px;color:var(--mut);margin:4px 0 14px}@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}.heads{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.heads b{font-size:25px}.heads button{padding:12px}}
+.hb{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:7px 12px;align-items:center;font-size:14px}.hb .r{display:flex;align-items:center;gap:8px}.hb i{display:block;height:18px;background:var(--g2);border-radius:0 4px 4px 0;flex:none}.hb .r span{font-weight:700;font-size:13px}
+.cb{display:flex;gap:6px;align-items:flex-end;height:190px;border-bottom:1px solid #B7D3C3}.cb>div{flex:1;display:flex;gap:2px;align-items:flex-end;justify-content:center;height:100%}.cb i{display:block;width:100%;max-width:24px;border-radius:4px 4px 0 0;position:relative}.cb em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:12px;color:var(--mut);white-space:nowrap}.cx{display:flex;gap:6px;font-size:12px;color:var(--mut);text-align:center;margin-top:5px}.cx span{flex:1}.a{background:var(--g2)}.b{background:#D9A21B}.lg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin-bottom:26px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:7px}
+.st{margin-bottom:12px;font-size:14px}.st .z{display:flex;gap:2px;margin-top:4px;height:24px}.st .z i{display:flex;align-items:center;padding:0 8px;font-style:normal;font-size:13px;font-weight:700;border-radius:4px;overflow:hidden}.st .a{color:#fff}.st .b{color:#17251E}
+.run{display:grid;grid-template-columns:repeat(12,1fr);height:16px;background:#EEF4F0;border-radius:8px;overflow:hidden;margin:5px 0 12px}.run i{background:var(--g2);border-radius:8px}.ax{display:grid;grid-template-columns:repeat(12,1fr);font-size:13px;color:var(--mut);text-align:center}.sv .bar{height:12px;border-radius:6px;background:#EEF4F0;margin-top:5px}.sv .bar i{display:block;height:100%;border-radius:6px;background:#D9A21B}.sv>div{margin-bottom:13px}#tip{position:fixed;background:#17251E;color:#fff;font-size:13px;padding:6px 10px;border-radius:7px;pointer-events:none;z-index:9;max-width:260px}
+.bar2{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.bar2 input{flex:1 1 240px;border:1px solid #B7D3C3;border-radius:9px;padding:9px 13px;min-height:44px;font-size:16px;background:#fff;color:inherit}.it{margin-bottom:10px;overflow:hidden}.it>button{width:100%;border:0;background:#fff;text-align:start;padding:15px 18px;display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:14px;align-items:center;color:inherit}.it>button b{font-size:24px;color:var(--g)}.it .t{font-weight:700}@media(max-width:620px){.it>button{grid-template-columns:minmax(0,1fr) auto}.it .tx{grid-column:1/-1;grid-row:2}}.bd{padding:4px 18px 20px;border-top:1px solid var(--line)}.say{background:var(--soft);border-radius:10px;padding:14px 16px;margin:14px 0}.say q{font-size:18px;font-weight:600;color:var(--g);quotes:none;display:block;margin:4px 0 10px}.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}.g3 h4{margin:0 0 4px;font-size:15px}.mb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;align-items:end;height:150px;margin-top:8px}.mb div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:12px;color:var(--mut)}.mb i{display:block;background:var(--g2);border-radius:4px 4px 0 0;margin-top:2px}@media(max-width:620px){.mb .v{font-size:0}}
+.pg{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:18px;margin-top:14px}@media(max-width:760px){.pg{grid-template-columns:minmax(0,1fr)}}.pg .l{padding:14px}.pg .l h3{font-size:16px;margin:8px 0}.pg .l div{display:flex;flex-wrap:wrap;gap:7px}.pg .l .btn{padding:7px 11px}.pr{padding:20px}.pr li{padding:11px 0;border-bottom:1px solid var(--line);list-style:none;display:grid;grid-template-columns:105px minmax(0,1fr);gap:12px;align-items:baseline}.pr ul{padding:0;margin:10px 0 0}.pr li b{font-size:19px;color:var(--g)}
+.rp{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}@media(max-width:860px){.rp{grid-template-columns:minmax(0,1fr)}}.rp .c{padding:16px}.rp .c h3{font-size:16px;margin:14px 0 4px}.rp .c h3:first-child{margin-top:0}.rp label{display:flex;gap:10px;padding:7px 0;font-size:14px;align-items:flex-start}.rp input{width:20px;height:20px;accent-color:#1F6F4A;flex:none}.paper{padding:clamp(20px,4vw,46px)}.paper h2{font-size:30px}.paper h3{font-size:21px;margin:30px 0 8px;padding-top:16px;border-top:3px solid var(--gold)}.paper p{margin:9px 0;max-width:68ch}.paper mark{background:#FFF1D6;color:#7A4206;border-radius:4px;padding:0 5px;font-size:13px;font-weight:700}.todo{border:2px dashed #C9A227;border-radius:10px;padding:12px 15px;color:var(--mut);font-size:15px}.need{padding:18px 20px;margin-top:16px}.need li{margin:5px 0}.need ul{margin:8px 0 0;padding-left:20px}
+.scroll{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th{background:var(--g);color:#fff;text-align:start;padding:10px 12px}td{border-bottom:1px solid var(--line);padding:9px 12px;vertical-align:top}td.n,th.n{text-align:end;white-space:nowrap}
+.goal{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:14px 0 0}.goal .card{padding:15px 17px;background:#F3F8F5}.goal h3{font-size:16px;margin-bottom:5px}.kh{font-size:18px;margin:24px 0 10px}.paper h4{font-size:17px;margin:18px 0 0;color:var(--g)}.act select{margin-left:6px;max-width:100%}#pjs{max-width:100%}.act label{max-width:100%}
+.olds{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px 34px}.olds h4{margin:0;font-size:16px;color:var(--g)}.olds ul{list-style:none;padding:0;margin:6px 0 10px}.olds li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline;font-size:15px}.olds li b{color:var(--g);font-size:18px}.olds small{display:block}
+.msg{padding:12px 16px;border-radius:10px;margin-bottom:14px;font-weight:600;font-size:15px}.msg.good{background:#DCEFE3;color:#173D2B}.msg.bad{background:#FDE2DC;color:#9A2A12}
+.me td input{width:110px;border:1px solid #B7D3C3;border-radius:7px;padding:7px 9px;font-size:16px;min-height:40px;background:#fff;color:inherit}textarea{width:100%;border:1px solid #B7D3C3;border-radius:9px;padding:10px 12px;font:inherit;font-size:16px;min-height:76px;background:#fff;color:inherit;margin-top:5px}.act{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}.btn.red{color:#9A2A12;border-color:#E7B7AC}.btn:disabled{opacity:.5}.sw{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;margin:14px 0;font-size:15px}.sw input{width:22px;height:22px;flex:none;accent-color:#137547}select{border:1px solid #B7D3C3;border-radius:9px;padding:6px 12px;min-height:40px;background:#fff;color:#17251E}
+`+'</style>'+`<div class="root"><header><div class="wrap"><h1>Data Bank</h1><p class="sub">Our work in plain words. Each number comes with a sentence you can copy, and a colour that says if you may publish it.</p><p class="sub" style="font-size:14px"><label>Year <select id="year" style="margin:0 10px 0 6px"></select></label><span id="asof"></span></p><nav class="tabs" id="tabs"></nav></div></header><main class="wrap"><div id="msg" role="status"></div><section id="v-home"><div class="key"><span class="k"><span class="pill ok">✅ Ready to publish</span><b id="nOk"></b></span><span class="k"><span class="pill wait">🟡 Draft only, still being checked</span><b id="nWait"></b></span><span class="k"><span class="pill stop">⛔ Do not use</span><b id="nStop"></b></span></div>
+<div class="bar2" id="pf" style="margin:0"></div><p class="sm" style="margin:12px 0 0"><label>Project <select id="pjs" style="margin-left:6px"></select></label></p><div class="goal" id="goal"></div><div class="heads" id="heads"></div>
+<div class="ch">
+<div class="card" data-p="*"><h3>🗣️ What people came to most</h3><p class="d">Number of visits to our talks and sessions. One person may come many times.</p><div class="hb" id="c1"></div></div>
+<div class="card" data-p="ECHO HIP FIFSAN GEPP ASCENT DR-TB" id="k5"><h3>👩‍🦱 Who came to our talks</h3><p class="d">Out of every 100 visits where this was recorded.</p><div class="lg"><span><i class="a"></i>Women and girls</span><span><i class="b"></i>Men and boys</span></div><div id="c5"></div></div>
+<div class="card" id="k2" data-p="ECHO HIP FIFSAN"><h3>🥣 Children checked for malnutrition</h3><p class="d" id="d2"></p><div class="lg" id="l2"></div><div id="c2"></div></div>
+<div class="card" data-p="GEPP" id="k3"><h3>🎒 Where we helped girls enrol in school</h3><p class="d" id="d3"></p><div class="hb" id="c3"></div></div>
+<div class="card" id="k4" data-p="ASCENT DR-TB"><h3>🫁 Our work to stop TB</h3><p class="d" id="d4"></p><div class="lg"><span><i class="a"></i>Sent for a TB test</span><span><i class="b"></i>Started medicine to prevent TB</span></div><div id="c4"></div></div>
+<div class="card" id="k6" data-p="ECHO HIP"><h3>🏠 What life was like when we started</h3><p class="d">Our survey of 1,568 households in Zango and Kankia, May to July 2026. This shows the need, not what RAHAMA achieved.</p><div class="sv" id="sv"></div></div>
+<div class="card" id="kO" data-p="*" style="grid-column:1/-1"><h3>🌱 Projects that came before</h3><p class="d">They ended before or early in this year, so their numbers are kept apart.</p><div class="olds" id="cO"></div></div><div class="card" id="kR" data-p="*" style="grid-column:1/-1"><h3>📅 When each project was running</h3><p class="d">Projects started and ended at different times, so do not compare one with another.</p><div id="runs"></div><div class="ax" id="ax"></div></div>
+</div><div id="tip" hidden></div></section><section id="v-find" hidden><h2>Find a number</h2><div class="bar2" id="themes"></div><div class="bar2"><input id="q" type="search" aria-label="Search the numbers" placeholder="Search, for example: cooking, girls, clinic"></div><div id="list"></div></section><section id="v-place" hidden><h2>Where we work</h2><p class="mut"><span id="nP"></span> Choose one to see what happened there.</p><div class="pg"><div class="card l" id="pl"></div><div class="card pr" id="pr"></div></div></section><section id="v-report" hidden><h2>Annual impact report <span class="yr"></span></h2><p class="mut">Tick the numbers you want. The report writes itself in plain words. Then download it as Word and add your stories and photos.</p>
+<div class="card need"><h3>Before this report can go out</h3><ul id="need"></ul></div>
+<div class="rp"><div class="card c" id="pick"></div><div class="card paper"><div class="act" style="margin:0"><button type="button" class="btn on" id="wordR">⬇️ Download as Word</button><button type="button" class="btn" id="copyR">📋 Copy the text</button></div><div id="paper"></div></div></div></section><section id="v-kobo" hidden><h2>Kobo forms</h2><p class="mut" id="kI"></p><div class="act" id="kB"></div><div id="kL"></div><p class="sm mut" style="margin-top:18px">Only totals are brought in. Names, phone numbers, NINs, places on a map and written answers stay in Kobo.</p></section><section id="v-me" hidden class="me"><h2>Check and approve</h2><p class="mut" id="meI"></p><label class="card sw" id="solo"><input type="checkbox" id="soloC"><span><b>The M&amp;E team is in place</b><br><span class="mut">Leave this off for now: you check and approve by yourself. When M&amp;E is ready, switch it on. From then, M&amp;E checks and you approve, and nobody can approve a number they checked.</span></span></label><div class="bar2" id="meP"></div><div id="meL"></div></section></main></div>`;
+const $=i=>box.getElementById(i),N=n=>Math.round(n).toLocaleString('en-NG'),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const day=d=>{const x=new Date(d);return x.getDate()+'/'+(x.getMonth()+1)+'/'+String(x.getFullYear()).slice(2)};
+const AR={so1:['🩺','Disease Prevention & Health','500,000 people reached in 20 LGAs, and 85 of every 100 people we refer get care'],so2:['🥣','Nutrition, Food Security and Livelihoods','15,000 people linked to ways to earn, and 150,000 children checked for malnutrition'],so3:['🎒','Education, Protection and GBV','10,000 girls helped to go to school and stay there, and 3,000 survivors supported'],so4:['🗺️','National Expansion'],so5:['📣','Visibility, Evidence and Influence'],so6:['🏛️','Funding Growth and Institutional Strength']};
+const TH={so1:AR.so1,so2:AR.so2,so3:AR.so3};
+const PA={'PA1.1':['🤱','Mothers, babies and family planning'],'PA1.2':['💉','Vaccines for children'],'PA1.3':['🫁','TB and young people’s health'],'PA1.4':['🧑‍🤝‍🧑','Adolescent health'],'PA1.5':['💬','Emotional support'],'PA1.6':['🧼','Health talks and prevention'],'PA2.1':['🥣','Child nutrition and hygiene'],'PA2.2':['🧵','Skills and small businesses'],'PA2.3':['🌱','Food and gardens'],'PA3.1':['🎒','Girls in school'],'PA3.2':['🏠','Safe spaces for girls'],'PA3.3':['🛡️','Stopping violence'],'PA3.4':['⚖️','Access to justice'],'PA4.1':['','Borno'],'PA4.2':['','Abuja and the North Central'],'PA4.3':['','Southern zones'],'PA5.1':['','Evidence and learning'],'PA5.2':['','Advocacy'],'PA5.3':['','Communications'],'PA6.1':['','Raising funds'],'PA6.2':['','Money management'],'PA6.3':['','M&E and quality'],'PA6.4':['','People and systems'],'PA6.5':['','Security and wellbeing']};
+const ic=x=>(PA[x.pa]||TH[x.th])[0];
+const PN={'ECHO HIP':'Health and nutrition project','FIFSAN':'Food security and nutrition project','GEPP':"Girls' education project",'ASCENT DR-TB':'TB project','AYP':'Young people’s health project (AYP)','CBA':'Community health project (CBA)'};
+let D=[],ALL=[],PR={},me={},year='',view='home',theme='',open='',place='',mp='',pf='',af='',forms=null,fopen='',busy='',mopen='',stories=[],sel=new Set(['EH04','EH02','EH08','EH12','EH14','GE02','GE03','GE04','EC01','EC03','TB01','TB02','TB05','AY02','AY03','AY08']),ssel=new Set(),onlyOk=false;
+const PILL={ok:'✅ Ready to publish',wait:'🟡 Draft only',stop:'⛔ Do not use'},ICO={ok:'✅',wait:'🟡',stop:'⛔'},pill=s=>`<span class="pill ${s}">${PILL[s]}</span>`;
+const by=c=>D.find(x=>x.c===c),has=c=>{const x=by(c);return x&&x.st!=='stop'&&x.n>0},num=x=>x.st==='stop'?'—':N(x.n);
+const say=x=>x.s.replace('{n}',N(x.n)),full=x=>say(x).replace(/\.$/,'')+` (${PR[x.p].where}, ${x.per}).`;
+const ck=(...c)=>c.some(k=>by(k)&&by(k).st!=='ok')?' 🟡 M&E is still checking.':'';
+const msg=(t,bad)=>{$('msg').innerHTML=t?`<div class="msg ${bad?'bad':'good'}">${E(t)}</div>`:'';if(t&&bad)$('msg').scrollIntoView({block:'nearest'})};
+const span=m=>{const a=m.findIndex(v=>v),b=11-[...m].reverse().findIndex(v=>v);return a<0?[0,11]:[a,b]};
+const load=async y=>{const r=await api.rpc('databank_get',{p_year:y||null});if(r.error)throw r.error;const d=r.data;me=d.me;me.mIn=d.me_in_place;year=d.year;
+ ALL=d.items.map(x=>{x.m=Array(12).fill(0);x.n=0;x.months.forEach(q=>{const i=+q.m.slice(5)-1;if(i>=0)x.m[i]=+q.v||0;x.n+=+q.v||0});const [a,b]=span(x.m);x.old=x.y!==year;if(!x.per)x.per=(a===b?M[a]:M[a]+' to '+M[b])+' '+year;return x});
+ D=ALL.filter(x=>!x.locked);PR={};
+ ALL.forEach(x=>{const p=PR[x.p]=PR[x.p]||{name:PN[x.p]||x.p,l:new Set(),s:new Set(),m:Array(12).fill(0),old:x.old,place:x.place};Object.entries(x.states).forEach(([l,s])=>{p.l.add(l);p.s.add(s)});x.m.forEach((v,i)=>p.m[i]+=v)});
+ Object.values(PR).forEach(p=>{const l=[...p.l].sort(),s=[...p.s].join(' and ');p.where=p.place||(l.length>2?l.length+' areas in ':l.join(' and ')+(l.length?', ':''))+s;p.r=span(p.m)});
+ $('year').innerHTML=d.years.map(y=>`<option ${y===year?'selected':''}>${E(y)}</option>`).join('');$('asof').textContent='Figures last changed '+day(d.as_of);box.querySelectorAll('.yr').forEach(e=>e.textContent=year);
+ draw()};
+const go=v=>{view=v;['home','find','place','report','kobo','me'].forEach(k=>$('v-'+k).hidden=k!==v);tabs()};
+const waiting=()=>ALL.filter(x=>x.months.some(q=>q.st==='checked')).length;
+const tabs=()=>{const T=[['home','📊 Dashboard'],['find','🔎 Find a number'],['place','📍 Where we work'],['report','📝 Annual impact report']];if(me.details)T.push(['kobo','🔗 Kobo forms'],['me','🧪 Check and approve'+(me.approver&&me.mIn&&waiting()?` (${waiting()})`:'')]);$('tabs').innerHTML=T.map(([k,l])=>`<button type="button" class="${k===view?'on':''}" data-go="${k}">${l}</button>`).join('')};
+const cnt=s=>D.filter(x=>x.st===s).length;
+const hb=(L,l)=>{const m=Math.max(1,...L.map(x=>x[1]));return L.map(x=>`<div>${E(x[0])}</div><div class="r" data-tip="${E(x[0])}: ${N(x[1])} ${l}"><i style="width:calc((100% - 62px)*${x[1]/m})"></i><span>${N(x[1])}</span></div>`).join('')};
+const cb=S=>{const all=M.map((_,i)=>S.reduce((t,s)=>t+s.m[i],0)),[f,t]=span(all),m=Math.max(1,...S.flatMap(s=>s.m));return `<div class="cb">${M.slice(f,t+1).map((q,i)=>`<div>${S.map(s=>{const v=s.m[f+i];return v?`<i class="${s.k}" data-tip="${E(s.n)}, ${q} ${year}: ${N(v)}" style="height:${Math.max(1.5,v/m*88)}%">${v===Math.max(...s.m)?`<em>${N(v)}</em>`:''}</i>`:''}).join('')}</div>`).join('')}</div><div class="cx">${M.slice(f,t+1).map(q=>`<span>${q}</span>`).join('')}</div>`};
+const HEAD={'':['GE02','TB05','EH08','EC01','TB02','EH04','GE03','EH12'],so1:['TB02','TB05','EH04','EH02','EC03','TB01','AY08','EH16'],so2:['EH08','FF03','EH12','EH14','EH13','EH15','FF06','FF08'],so3:['GE02','GE03','EC01','GE04','GE05','GE06','GE01','CB04']};
+const f=x=>(!af||x.th===af)&&(!pf||x.p===pf);
+const SV=[['of mothers gave birth in a health facility',58,'About 6 in 10'],['of mothers went for at least 4 pregnancy check-ups',55,'Just over half'],['of homes had a place to wash hands with soap or ash',54,'Just over half'],['of women knew where a survivor of violence can get help',48,'Fewer than half']];
+const dash=()=>{$('nOk').textContent=cnt('ok')||'None yet';$('nWait').textContent=cnt('wait')+' numbers';$('nStop').textContent=cnt('stop')+' numbers';
+ $('pf').innerHTML=[['','All our work'],...Object.entries(TH).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,l])=>`<button type="button" class="btn ${k===af?'on':''}" data-af="${k}">${E(l)}</button>`).join('');
+ $('pjs').innerHTML='<option value="">All projects</option>'+Object.entries(PR).filter(([k])=>!af||D.some(x=>x.p===k&&x.th===af)).map(([k,v])=>`<option value="${E(k)}" ${k===pf?'selected':''}>${E(v.name)}</option>`).join('');
+ $('goal').innerHTML=(af?[af]:Object.keys(TH)).map(k=>`<div class="card"><h3>${TH[k][0]} ${E(TH[k][1])}</h3><p class="sm"><b>Our goal by 2030:</b> ${E(TH[k][2])}.</p></div>`).join('');
+ const pool=pf?D.filter(f):HEAD[af].map(by).filter(x=>x&&f(x)),H=pool.filter(x=>x.st!=='stop'&&x.n>0).slice(0,8);
+ $('heads').innerHTML=H.map(x=>`<button type="button" class="card" data-open="${x.c}"><b>${num(x)} <small>${E(x.u)}</small></b><span class="s">${ic(x)} ${E(x.t)}</span><span class="f">${ICO[x.st]} ${E(PR[x.p].where)}, ${x.per.replace(' '+year,'')}</span></button>`).join('');
+ ['k2','k3','k4','k5','k6'].forEach(k=>$(k).hidden=false);const see=c=>has(c)&&f(by(c));
+ const v=D.filter(x=>x.u==='visits'&&x.st!=='stop'&&x.n&&f(x)&&(pf||!x.old)),dup=x=>x.p==='FIFSAN'&&!pf?' (Sandamu)':'';
+ $('c1').innerHTML=hb([...v].sort((a,b)=>b.n-a.n).slice(0,8).map(x=>[x.t+dup(x),x.n]),'visits');$('c1').parentNode.hidden=!v.length;const O=D.filter(x=>x.old&&x.st!=='stop'&&f(x));$('kO').hidden=!O.length;$('cO').innerHTML=Object.keys(PR).filter(p=>PR[p].old&&O.some(x=>x.p===p)).map(p=>`<div><h4>${E(PR[p].name)}</h4><p class="sm mut">${E(PR[p].where)}, ${E((O.find(x=>x.p===p)||{}).per)}</p><ul>${O.filter(x=>x.p===p).map(x=>`<li><b>${N(x.n)}<small>${E(x.u)}</small></b><span>${ICO[x.st]} ${E(x.t)}</span></li>`).join('')}</ul></div>`).join('');
+ const w=['TB01','EC01','EH02','EH01','EC03','FF01'].filter(see).map(by).filter(x=>x.fm&&+x.fm[0]+ +x.fm[1]>0);if(!w.length)$('k5').hidden=true;
+ $('c5').innerHTML=w.map(x=>{const f=+x.fm[0],q=Math.round(f/(f+ +x.fm[1])*100);return `<div class="st">${E(x.t)}${dup(x)}<div class="z"><i class="a" style="width:${q}%" data-tip="Women and girls: ${q} in 100">${q}</i><i class="b" style="flex:1" data-tip="Men and boys: ${100-q} in 100">${100-q}</i></div></div>`}).join('');
+ const c2=[{k:'a',n:'Zango and Kankia',c:'EH08',p:'ECHO HIP'},{k:'b',n:'Sandamu',c:'FF03',p:'FIFSAN'}].filter(x=>see(x.c)).map(x=>({...x,m:by(x.c).m}));if(!c2.length)$('k2').hidden=true;else{$('l2').innerHTML=c2.map(x=>`<span><i class="${x.k}"></i>${x.n}</span>`).join('');$('c2').innerHTML=cb(c2);
+  $('d2').textContent='Number of checks each month, at home and in the village.'+(c2.some(x=>x.p==='FIFSAN')?' Sandamu checks only children under 2.'+(year==='2026'&&by('FF03').st!=='ok'?' Some of its November reports may have been sent twice, so that bar may come down.':''):'')+ck(...c2.map(x=>x.c))}
+ if(!see('GE02'))$('k3').hidden=true;else{const x=by('GE02');$('d3').textContent=`${N(x.n)} girls in ${Object.keys(x.pl).length} areas of Kano.${(z=>z===Math.round(x.n)?'':` The bars come straight from the field forms and add up to ${N(z)}.`)(Object.values(x.pl).reduce((t,v)=>t+v,0))}${ck('GE02')}`;$('c3').innerHTML=hb(Object.entries(x.pl).sort((a,b)=>b[1]-a[1]),'girls')}
+ if(!see('TB02')||!see('TB05'))$('k4').hidden=true;else{$('d4').textContent='Number each month.'+ck('TB02','TB05');$('c4').innerHTML=cb([{k:'a',n:'Sent for a TB test',m:by('TB02').m},{k:'b',n:'Started medicine to prevent TB',m:by('TB05').m}])}
+ if(year!=='2026'||(af&&af!=='so1')||(pf&&pf!=='ECHO HIP'))$('k6').hidden=true;$('sv').innerHTML=SV.map(s=>`<div class="sm"><b>${s[2]}</b> ${s[0]} (${s[1]}%)<div class="bar"><i style="width:${s[1]}%"></i></div></div>`).join('');
+ $('kR').hidden=!!pf&&PR[pf].old;const rp=p=>!p.old&&D.some(x=>PR[x.p]===p&&f(x));$('runs').innerHTML=Object.values(PR).filter(rp).map(p=>`<div class="sm"><b>${E(p.name)}</b> <span class="mut">${E(p.where)}</span><div class="run"><i style="grid-column:${p.r[0]+1}/${p.r[1]+2}"></i></div></div>`).join('');$('ax').innerHTML=M.map(m=>`<span>${m[0]}</span>`).join('')};
+const list=()=>{const q=$('q').value.trim().toLowerCase();$('themes').innerHTML=[['','All'],...Object.entries(TH).map(([k,v])=>[k,v[0]+' '+v[1]])].map(([k,l])=>`<button type="button" class="btn ${k===theme?'on':''}" data-th="${k}">${l}</button>`).join('');
+ const L=D.filter(x=>(!theme||x.th===theme)&&(!q||(x.t+' '+x.s+' '+TH[x.th][1]+' '+(PA[x.pa]||['',''])[1]+' '+PR[x.p].name+' '+Object.keys(x.states).join(' ')).toLowerCase().includes(q)));
+ $('list').innerHTML=L.map(x=>{const mx=Math.max(1,...x.m);return `<div class="card it" id="i-${x.c}"><button type="button" data-tog="${x.c}" aria-expanded="${open===x.c}"><b>${num(x)}${x.u&&x.st!=='stop'?`<small>${E(x.u)}</small>`:''}</b><span class="tx"><span class="t">${ic(x)} ${E(x.t)}</span><br><span class="sm mut">${E((PA[x.pa]||["",""])[1])} · ${E(PR[x.p].name)} · ${E(PR[x.p].where)}</span></span>${pill(x.st)}</button>${open!==x.c?'':`<div class="bd">${x.st==='stop'?`<div class="say"><b>⛔ Please do not use this number.</b><p>${E(x.mean)}</p></div>`:`<div class="say"><span class="sm mut">You can write${x.st==='wait'?' in a draft':''}:</span><q>${E(full(x))}</q><button type="button" class="btn on" data-copy="${x.c}">📋 Copy this sentence</button></div><div class="g3"><div><h4>💡 What it means</h4><p class="sm">${E(x.st==='ok'&&/checking|counted twice|sent twice|counted again|do not agree/.test(x.mean)?'This number has been checked and approved.':x.mean)}</p></div><div><h4>🚫 Please do not write</h4><p class="sm">${E(x.no.replaceAll('{n}',N(x.n)))}</p></div>${x.ask&&x.st==='wait'?`<div><h4>⚠️ Ask first</h4><p class="sm">There is an open question about this number, so it may change.</p></div>`:''}</div>${x.old?'':`<h4 style="margin:18px 0 0">📅 Month by month</h4><div class="mb">${x.m.map((v,i)=>`<div title="${M[i]}: ${N(v)}"><span class="v">${v?N(v):''}</span><i style="height:${v?Math.max(2,v/mx*105):0}px"></i>${M[i]}</div>`).join('')}</div><p class="sm mut" style="margin-top:8px">An empty month means no figure for that month. It does not always mean that no work was done.</p>`}`}</div>`}</div>`}).join('')||'<p class="card" style="padding:20px">No number matches. Try a shorter word, or choose All.</p>'};
+const places=()=>{const all={};D.forEach(x=>Object.entries(x.states).forEach(([l,s])=>{if(x.pl[l])all[l]=s}));const S=[...new Set(Object.values(all))].sort();if(!all[place])place=Object.keys(all).sort().reverse()[0]||'';
+ $('nP').textContent=`${Object.keys(all).length} local government areas in ${S.join(' and ')}.`;
+ $('pl').innerHTML=S.map(s=>`<h3>${E(s)}</h3><div>${Object.keys(all).filter(l=>all[l]===s).sort().map(l=>`<button type="button" class="btn ${l===place?'on':''}" data-pl="${E(l)}">${E(l)}</button>`).join('')}</div>`).join('');
+ const L=D.filter(x=>x.pl[place]&&x.st!=='stop').sort((a,b)=>Object.keys(TH).indexOf(a.th)-Object.keys(TH).indexOf(b.th));
+ $('pr').innerHTML=!place?'<p>No figures yet.</p>':`<h3 style="font-size:24px">📍 ${E(place)}, ${E(all[place])}</h3><p class="sm mut">${E([...new Set(L.map(x=>PR[x.p].name))].join(', '))}</p><ul>${L.map(x=>`<li><b>${N(x.pl[place])}<small>${E(x.u)}</small></b><span>${ic(x)} ${E(x.t)}</span></li>`).join('')}</ul><p class="sm mut" style="margin-top:14px">🟡 Use these for planning only. They come straight from the field forms, so they may not add up to the approved project total. Most count visits, not different people.</p>`};
+const INT={'PA1.1':'Too many mothers give birth without a skilled health worker. Our teams go to communities to talk with families and send women to the clinic in time.','PA1.3':'TB can be cured, but many people do not know they have it. Our TB Champions talk to their own communities and help people get tested.','PA1.5':'Hard times leave marks we cannot see. We give people a calm place to talk and be heard.','PA2.1':'A child who does not get enough good food falls sick more easily and learns less. Our teams look for these children early and teach families to cook well with local food.','PA3.1':'Our education officers find girls who are out of school, help them enrol, and support them to stay.','PA3.3':'Many women and girls do not know where to go when they are hurt or afraid. We talk openly about violence and show people where to get help.'};
+const paper=()=>{const S=D.filter(x=>sel.has(x.c)&&x.st!=='stop'&&x.n&&(!onlyOk||x.st==='ok')),w=S.filter(x=>x.st!=='ok').length,L=new Set(D.flatMap(x=>Object.keys(x.pl))),st=[...new Set(D.flatMap(x=>Object.values(x.states)))].sort().join(' and '),np=Object.values(PR).filter(p=>!p.old).length,ss=stories.filter(s=>ssel.has(s.id));
+ $('need').innerHTML=`<li><b>Numbers:</b> ${!S.length?(onlyOk?'none of the numbers you ticked is approved yet.':'none ticked.'):w?w+' of the '+S.length+' you ticked are not approved yet.':'all '+S.length+' are approved ✅'}</li><li><b>Stories:</b> ${ss.length?ss.length+' chosen from the website.':'none chosen yet.'} Use photos only with consent.</li><li><b>Money:</b> Finance gives the figures.</li><li><b>Message and names of partners:</b> the Program Manager and the ED.</li>`;
+ $('paper').innerHTML=`<h2 style="margin-top:22px">RAHAMA in ${year}</h2><p><b>What we did, where we worked, and what comes next</b></p><div class="todo">✍️ Message from the Program Manager and the ED goes here.</div><h3>📍 Where we worked</h3><p>In ${year} we worked in ${L.size} local government areas in ${E(st)}, through ${np} projects.</p>${year==='2026'?`<h3>🏠 Why it matters</h3><p>We asked families in Zango and Kankia about their lives. About 6 in 10 mothers had their last birth in a health facility. Just over half of homes had a place to wash hands with soap or ash. Fewer than half of women knew where a survivor of violence can get help.</p>`:''}`+Object.entries(TH).map(([k,t])=>{const L=S.filter(x=>x.th===k&&!x.old);return L.length?`<h3>${t[0]} ${E(t[1])}</h3><p><b>Our goal by 2030:</b> ${E(t[2])}.</p>`+Object.keys(PA).map(p=>{const Q=L.filter(x=>x.pa===p);return Q.length?`<h4>${PA[p][1]}</h4>${INT[p]?`<p>${INT[p]}</p>`:''}${Q.map(x=>`<p>${E(full(x))}${x.st==='ok'?'':' <mark>draft number</mark>'}</p>`).join('')}`:''}).join(''):''}).join('')+(()=>{const L=S.filter(x=>x.old);return L.length?`<h3>🌱 What we built on</h3><p>These projects ended before or early in ${year}. What we learned from them shapes our work today.</p>${L.map(x=>`<p>${E(full(x))}${x.st==='ok'?'':' <mark>draft number</mark>'}</p>`).join('')}`:''})()+(ss.length?`<h3>💬 Stories from the field</h3>`+ss.map(s=>`<p><b>${E(s.title)}</b>${s.location?`, ${E(s.location)}`:''}</p><p>${E(s.summary)}</p>`).join(''):'<div class="todo" style="margin-top:22px">📷 Add approved stories and photos here.</div>')+`<h3>💚 Thank you</h3><div class="todo">Partners and donors, how the money was used, and plans for ${+year+1}.</div><p class="sm mut" style="margin-top:20px">How we count: most of our numbers are visits to sessions or services. One person may be counted more than once.</p>`};
+const report=()=>{$('pick').innerHTML=`<label style="border-bottom:1px solid var(--line);margin-bottom:12px;padding-bottom:12px"><input type="checkbox" id="onlyOk" ${onlyOk?'checked':''}><span><b>Only approved numbers</b><br><span class="mut">Tick this for the final version</span></span></label>`+Object.entries(TH).map(([k,t])=>{const L=D.filter(x=>x.th===k&&x.st!=='stop'&&x.n);return L.length?`<h3>${t[0]} ${E(t[1])}</h3>`+L.map(x=>`<label><input type="checkbox" data-s="${x.c}" ${sel.has(x.c)?'checked':''}><span>${ICO[x.st]} ${E(x.t)}<br><span class="mut">${N(x.n)} ${E(x.u)} · ${E(PR[x.p].where)}</span></span></label>`).join(''):''}).join('')+(stories.length?`<h3>💬 Stories on our website</h3>`+stories.map(s=>`<label><input type="checkbox" data-story="${E(s.id)}" ${ssel.has(s.id)?'checked':''}><span>${E(s.title)}</span></label>`).join(''):'');paper()};
+const solo=()=>me.approver&&!me.mIn;
+const ST={draft:'Not checked',checked:'Checked, waiting for approval',approved:'✅ Approved',stop:'⛔ Problem'};
+const meTab=()=>{if(!me.details)return;$('solo').hidden=!me.approver;$('soloC').checked=me.mIn;
+ $('meI').textContent=me.approver?(solo()?'Open a number, compare it with Kobo and the report, correct it if needed, then approve it. It turns green for Comms at once.':'M&E checks each number. You approve it, or send it back.'):me.mne?'Open a number, compare it with Kobo and the report, correct it if needed, then save your check. The approver then approves it.':'You can see every figure and who checked it. M&E and the approver make the changes.';
+ $('meP').innerHTML=[['','All'],['!','Still to do'],['r','For the impact report'],...Object.keys(PR).map(p=>[p,p])].map(([k,l])=>`<button type="button" class="btn ${k===mp?'on':''}" data-mp="${E(k)}">${E(l)}</button>`).join('');
+ const L=ALL.filter(x=>!mp||(mp==='!'?x.st!=='ok':mp==='r'?sel.has(x.c):x.p===mp));
+ $('meL').innerHTML=L.map(x=>{const o=mopen===x.c,can=me.mne||me.approver,chk=can&&(solo()||!me.approver),w=x.months.some(q=>q.st==='checked'),todo=x.months.some(q=>q.st!=='approved'||q.re),lock=q=>!chk||(q.st==='approved'&&!q.re);
+  return `<div class="card it" id="m-${x.c}"><button type="button" data-mt="${x.c}" aria-expanded="${o}"><b>${N(x.n)}</b><span class="tx"><span class="t">${E(x.tech)}</span><br><span class="sm mut">${x.c} · ${E(x.p)}${x.lf?' · logframe '+E(x.lf):''}${x.locked?' · 🔒 never shown to Comms':''}</span></span>${w?'<span class="pill wait">Checked, waiting</span>':pill(x.st)}</button>${!o?'':`<div class="bd">${x.note?`<p class="sm" style="margin-top:12px"><b>⚠️ Known problem:</b> ${E(x.note)}</p>`:''}${x.locked?'':`<p class="sm" style="margin-top:10px"><b>Comms will read:</b> ${E(full(x))}</p>`}
+  <div class="scroll"><table><thead><tr><th>Month</th><th class="n">Kobo</th><th class="n">Partner report</th><th class="n">Number used</th>${chk?'<th>Correct it (only if wrong)</th>':''}<th>Status</th></tr></thead><tbody>${x.months.map(q=>{const i=+q.m.slice(5);return `<tr><td>${i?M[i-1]:x.old?'Whole project':'Whole year'}</td><td class="n">${q.k==null?'–':N(q.k)}</td><td class="n">${q.r==null?'–':N(q.r)}</td><td class="n"><b>${q.v==null?'–':N(q.v)}</b></td>${chk?`<td>${lock(q)?(q.fix==null?'–':N(q.fix)):`<input type="number" min="0" step="1" inputmode="numeric" aria-label="Correct ${i?M[i-1]:'the year'}" data-fix="${q.m}" value="${q.fix??''}">`}</td>`:''}<td>${ST[q.st]}${q.re?'<br><b>🔁 Kobo changed. Check again</b>':''}${q.cb?`<br><span class="mut">Checked: ${E(q.cb)}, ${day(q.ca)}</span>`:''}${q.ab?`<br><span class="mut">Approved: ${E(q.ab)}, ${day(q.aa)}</span>`:''}</td></tr>`}).join('')}</tbody></table></div>
+  ${x.months.find(q=>q.cm)?`<p class="sm" style="margin-top:10px"><b>Note:</b> ${E(x.months.find(q=>q.cm).cm)}</p>`:''}
+  ${!can?'':`<label class="sm" style="display:block;margin-top:14px"><b>Your note</b> <span class="mut">${x.flag!=='OK'&&chk?'(needed, because this number has a known problem: write how you settled it)':'(needed if you report a problem or send it back)'}</span><textarea id="note"></textarea></label><div class="act">${chk&&todo?`<button type="button" class="btn on" data-act="${solo()?'both':'ok'}">✅ ${solo()?'I have checked it. Approve':'I have checked it. Send for approval'}</button><button type="button" class="btn red" data-act="problem">⛔ There is a problem. Do not use</button>`:''}${me.approver&&!solo()&&w?`<button type="button" class="btn on" data-act="approve">✅ Approve</button><button type="button" class="btn red" data-act="back">↩️ Send back to M&E</button>`:''}${me.approver&&x.st==='ok'?`<button type="button" class="btn red" data-act="reopen">Take the approval back</button>`:''}${me.approver&&!solo()&&todo&&!w?'<span class="sm mut">Waiting for M&E to check.</span>':''}</div>`}</div>`}</div>`}).join('')||'<p class="card" style="padding:20px">Nothing here.</p>'};
+const when=d=>{if(!d)return '';const x=new Date(d);return day(d)+' '+String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0')};
+const kobo=async(d,u)=>{const r=await api.kobo({do:d,uid:u});if(r.error)throw Error(r.error.message||'The Kobo link did not answer');if(r.data&&r.data.error)throw Error(r.data.error);return r.data||{}};
+let diff=null;
+const edits=()=>me.approver||me.mne;
+const formsTab=()=>{if(!me.details)return;const F=forms||[],on=F.filter(x=>x.on);
+ $('kI').textContent=!forms?'Loading…':!F.length?'Press “Find my forms”. The Data Bank reads the list of forms in RAHAMA’s Kobo account and sorts them by thematic area.':`${F.length} forms, ${F.reduce((t,x)=>t+x.answers,0).toLocaleString()} answers. ${on.length?on.length+' feed the Data Bank and refresh by themselves when someone opens it, at most every 6 hours.':'None feeds the Data Bank yet. Compare a form first, then switch it on.'}`;
+ $('kB').innerHTML=edits()?`<button type="button" class="btn ${F.length?'':'on'}" data-k="find" ${busy?'disabled':''}>${busy==='find'?'Looking in Kobo…':F.length?'🔎 Look for new forms':'🔎 Find my forms'}</button>${on.length?`<button type="button" class="btn on" data-k="all" ${busy?'disabled':''}>${busy==='all'?'Refreshing…':'🔄 Refresh now'}</button>`:''}`:'';
+ $('kL').innerHTML=[...Object.entries(AR),['none',['❓','Not sorted yet']]].map(([a,t])=>{const L=F.filter(x=>(x.area||'none')===a);return !L.length?'':`<h3 class="kh">${t[0]} ${E(t[1])} <span class="mut sm">${L.length} form${L.length>1?'s':''}</span></h3>`+L.map(x=>{const o=fopen===x.uid;return `<div class="card it" id="f-${x.uid}"><button type="button" data-fo="${x.uid}" aria-expanded="${o}"><b>${N(x.answers)}<small>answers</small></b><span class="tx"><span class="t">${E(x.name)}</span><br><span class="sm mut">${x.pa&&PA[x.pa]?E(PA[x.pa][1])+' · ':''}Last answer ${x.last?day(x.last):'not known'}${x.active?'':' · closed'}</span></span><span class="pill ${x.on?(x.note?'stop':'ok'):x.key?'wait':''}">${x.on?(x.note?'⚠️ Did not refresh':'🔄 On'):x.key?'Not switched on':'Count only'}</span></button>${!o?'':`<div class="bd"><p class="sm" style="margin-top:12px">${x.key?`This form feeds <b>${x.feeds} numbers</b> in the Data Bank.${x.refreshed?' Last refreshed '+when(x.refreshed)+'.':''}`:'Only the number of answers is shown. None of its questions feeds a number yet.'}</p>${x.note?`<div class="msg bad" style="margin-top:10px">${E(x.note)}</div>`:''}
+  ${edits()?`<div class="act"><label class="sm">Thematic area <select data-ka="${x.uid}">${[...Object.entries(AR),['none',['','Not sorted yet']]].map(([k,v])=>`<option value="${k}" ${k===(x.area||'none')?'selected':''}>${E(v[1])}</option>`).join('')}</select></label>${x.area&&x.area!=='none'?`<label class="sm">Programme area <select data-kp="${x.uid}"><option value="">Choose</option>${Object.keys(PA).filter(p=>p[2]===x.area[2]).map(p=>`<option value="${p}" ${p===x.pa?'selected':''}>${E(PA[p][1])}</option>`).join('')}</select></label>`:''}</div>${x.key?`<div class="act"><button type="button" class="btn" data-k="compare" ${busy?'disabled':''}>${busy===x.uid?'Counting in Kobo…':'⚖️ Compare with the Data Bank'}</button>${me.approver?(x.on?`<button type="button" class="btn red" data-k="off" ${busy?'disabled':''}>Switch off</button>`:x.compared?`<button type="button" class="btn on" data-k="on" ${busy?'disabled':''}>✅ Switch on and refresh</button>`:''):''}</div>`:''}`:''}
+  ${diff&&diff.uid===x.uid?(diff.diff.length?`<p class="sm" style="margin-top:14px"><b>${diff.saved?'What changed':'What would change'}:</b> ${diff.diff.length} monthly figures.${info(diff.info)}</p><div class="scroll"><table><thead><tr><th>Number</th><th>Month</th><th class="n">Data Bank</th><th class="n">Kobo now</th></tr></thead><tbody>${diff.diff.map(q=>{const y=ALL.find(z=>z.c===q.c),i=+q.m.slice(5);return `<tr><td>${E(y?y.tech:q.c)}</td><td>${i?M[i-1]+' '+q.m.slice(0,4):q.m.slice(0,4)}</td><td class="n">${N(q.was)}</td><td class="n"><b>${N(q.now)}</b></td></tr>`}).join('')}</tbody></table></div>`:`<div class="msg good" style="margin-top:14px">✅ Kobo and the Data Bank are the same.${info(diff.info)}</div>`):''}</div>`}</div>`}).join('')}).join('')};
+const info=i=>!i?'':` ${N(i.answers)} answers were counted.`+(i.sent_twice?` ${i.sent_twice} were sent twice and counted once.`:'')+(i.wrong_dates?` ${i.wrong_dates} have a wrong date and were left out.`:'')+(i.too_high?` ${i.too_high} figures were too high to be true and were left out.`:'')+(i.missing&&i.missing.length?` Not found in the form now: ${i.missing.map(E).join('; ')}.`:'');
+const getForms=async()=>{if(!me.details)return;const r=await api.rpc('databank_forms_get',{});forms=r.error?[]:r.data;formsTab()};
+const koboDo=async(k,u)=>{busy=k==='find'||k==='all'?k:u;msg('');formsTab();let ok='';
+ try{if(k==='find'){const r=await kobo('find');ok=`Found ${r.forms} forms with answers. ${r.linked} can feed the Data Bank. Check that each one is under the right thematic area.`}
+  else if(k==='compare'){diff={...(await kobo('compare',u)),uid:u}}
+  else if(k==='all'){const bad=[];for(const x of forms.filter(z=>z.on)){try{await kobo('refresh',x.uid)}catch(e){bad.push(x.name+': '+e.message)}}await load(year);if(bad.length)throw Error(bad.join(' '));ok='Refreshed from Kobo.'}
+  else{const r=await api.rpc('databank_form_set',{p_uid:u,p_area:null,p_pa:null,p_on:k==='on'});if(r.error)throw Error(r.error.message);if(k==='on'){diff={...(await kobo('refresh',u)),uid:u};await load(year);ok='Switched on and refreshed.'}else ok='Switched off. The numbers stay as they are now.'}
+ }catch(e){busy='';await getForms();return msg(e.message,true)}busy='';await getForms();if(ok)msg(ok)};
+const auto=async()=>{try{const r=await api.rpc('databank_due',{});if(r.error||!r.data||!r.data.length)return;$('asof').textContent='Getting the latest from Kobo…';let n=0;for(const u of r.data){try{const z=await kobo('refresh',u);if(!z.skip)n++}catch(_){ }}if(n&&!mopen&&!open)await load(year);else $('asof').textContent=n?'New figures from Kobo. Open the page again to see them':'Kobo did not answer now. These are the last figures';getForms()}catch(_){ }};
+const draw=()=>{tabs();dash();list();places();report();formsTab();meTab()};
+const act=async(d,b)=>{const c=mopen,x=ALL.find(z=>z.c===c),note=$('note')?.value||'',fix={};let bad=false;
+ box.querySelectorAll('[data-fix]').forEach(i=>{const old=x.months.find(q=>q.m===i.dataset.fix).fix,v=i.value.trim();if(v===''){if(i.validity.badInput)bad=true;if(old!=null)fix[i.dataset.fix]=null}else if(+v<0||!isFinite(+v))bad=true;else if(old==null||+v!==+old)fix[i.dataset.fix]=+v});
+ if(bad)return msg('Write only numbers in the correction boxes.',true);
+ const n=note.trim();if((d==='problem'||d==='back'||d==='reopen')&&!n){msg('Write a note first: say what is wrong.',true);$('note').focus();return}
+ if((d==='ok'||d==='both')&&x.flag!=='OK'&&!n){msg('This number has a known problem. Write how you settled it.',true);$('note').focus();return}
+ box.querySelectorAll('[data-act]').forEach(z=>z.disabled=true);
+ try{for(const s of d==='both'?['ok','approve']:[d]){const r=await api.rpc('databank_act',{p_code:c,p_year:x.y,p_do:s,p_fix:s==='ok'?fix:{},p_note:n||null});if(r.error)throw r.error}
+  if(d!=='problem')mopen='';await load(year);msg({both:'Approved. Comms can publish this number now.',ok:'Saved. It is waiting for approval.',approve:'Approved. Comms can publish this number now.',problem:'Saved. Comms can no longer see or use this number.',back:'Sent back to M&E.',reopen:'The approval was taken back. Comms will see it as a draft.'}[d]);$('m-'+c)?.scrollIntoView({block:'center'})}
+ catch(e){try{await load(year)}catch(_){ }msg(e.message||'It did not save. Try again.',true)}};
+const copy=async(t,b)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='✓ Copied'}catch(e){b.textContent='Could not copy. Select the text instead.'}setTimeout(()=>b.textContent=o,1800)};
+const word=()=>{const w=document.createElement('div');w.innerHTML=$('paper').innerHTML;w.querySelectorAll('.todo').forEach(x=>{x.textContent='['+x.textContent.trim()+']'});w.querySelectorAll('mark').forEach(x=>{x.textContent='[DRAFT NUMBER, NOT APPROVED]'});w.querySelectorAll('[style]').forEach(x=>x.removeAttribute('style'));
+ const h='<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><style>body{font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.5}h2{font-size:24pt;color:#173D2B}h3{font-size:15pt;color:#173D2B;border-top:2pt solid #C9A227;padding-top:8pt}mark{background:#FFF1D6}.todo{color:#666;font-style:italic}</style></head><body>'+w.innerHTML+'</body></html>';
+ const u=URL.createObjectURL(new Blob(['\ufeff',h],{type:'application/msword'})),a=document.createElement('a');a.href=u;a.download=`RAHAMA_Impact_Report_${year}_draft.doc`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)};
+box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.act)return act(d.act,b);msg('');
+ if(d.go)go(d.go);else if('af'in d){af=d.af;pf='';dash()}else if(d.fo){fopen=fopen===d.fo?'':d.fo;formsTab()}else if(d.k)koboDo(d.k,fopen);else if('th'in d){theme=d.th;list()}else if(d.tog){open=open===d.tog?'':d.tog;list();box.querySelector(`[data-tog=${d.tog}]`)?.focus()}else if(d.open){theme='';$('q').value='';open=d.open;list();go('find');$('i-'+open).scrollIntoView({block:'center'})}else if(d.pl){place=d.pl;places()}else if('mp'in d){mp=d.mp;mopen='';meTab()}else if(d.mt){mopen=mopen===d.mt?'':d.mt;meTab();box.querySelector(`[data-mt=${d.mt}]`)?.focus()}else if(d.copy){const x=by(d.copy);copy(full(x)+(x.st==='ok'?'':' [DRAFT: number not yet approved]'),b)}else if(b.id==='copyR')copy([...$('paper').children].map(x=>x.innerText).join('\n\n').replaceAll('draft number','[DRAFT NUMBER]'),b);else if(b.id==='wordR')word()});
+$('q').addEventListener('input',list);$('pjs').addEventListener('change',e=>{pf=e.target.value;dash()});
+$('kL').addEventListener('change',async e=>{const d=e.target.dataset,u=d.ka||d.kp;if(!u)return;const x=forms.find(z=>z.uid===u),r=await api.rpc('databank_form_set',{p_uid:u,p_area:d.ka?e.target.value:x.area,p_pa:d.ka?'':e.target.value,p_on:null});await getForms();msg(r.error?r.error.message:'Saved.',!!r.error)});
+$('year').addEventListener('change',e=>load(e.target.value).catch(x=>msg(x.message,true)));
+$('pick').addEventListener('change',e=>{const t=e.target;if(t.id==='onlyOk')onlyOk=t.checked;else if(t.dataset.story)t.checked?ssel.add(t.dataset.story):ssel.delete(t.dataset.story);else t.checked?sel.add(t.dataset.s):sel.delete(t.dataset.s);paper();meTab()});
+$('soloC').addEventListener('change',async e=>{const T=e.target,on=T.checked;T.disabled=true;const r=await api.rpc('databank_me_in_place',{p_on:on});T.disabled=false;if(r.error){T.checked=!on;return msg(r.error.message,true)}me.mIn=on;mopen='';draw();msg(on?'From now on M&E checks and you approve.':'You can check and approve by yourself again.')});
+box.addEventListener('pointermove',e=>{const t=e.target.closest?.('[data-tip]'),T=$('tip');T.hidden=!t;if(t){T.textContent=t.dataset.tip;T.style.left=Math.max(6,Math.min(e.clientX+12,innerWidth-T.offsetWidth-8))+'px';T.style.top=(e.clientY-42)+'px'}});
+box.querySelector('main').style.opacity=.4;
+return Promise.all([load(),(api.stories?api.stories():Promise.resolve([])).then(s=>{stories=(s||[]).map(x=>({...x,id:String(x.id)}))}).catch(()=>{})]).then(()=>{report();go('home');box.querySelector('main').style.opacity=1;getForms();auto()});
+};
+</script>
 <script id="rp-ui-js">
 (function(){
   /* Dates as d/m/yy (6/12/26) everywhere; long forms (weekday, "6 December 2026", month names) are kept */
@@ -28912,7 +29070,7 @@ function PortalsView(_ref337) {
     }
   }, "Everything beyond your own workspace")), React.createElement("div", {
     className: "grid lg:grid-cols-2 gap-4 items-start"
-  }, [['People and HR', ['My Team', 'HR Portal', 'Staff Exits']], ['Programmes', ['Field Reports', 'M&E Portal']], ['Safety and security', ['Security Portal']], ['Finance', ['Financial Management System']]].map(function (_ref338) {
+  }, [['People and HR', ['My Team', 'HR Portal', 'Staff Exits']], ['Programmes', ['Data Bank', 'Field Reports', 'M&E Portal']], ['Safety and security', ['Security Portal']], ['Finance', ['Financial Management System']]].map(function (_ref338) {
     var _ref339 = _slicedToArray(_ref338, 2),
       g = _ref339[0],
       ns = _ref339[1];
@@ -29235,6 +29393,7 @@ function StaffPortal(_ref343) {
   var storyComms = !!flags.is_story_reviewer;
   var storyFinal = isSup || !!flags.is_story_publisher;
   var storyReviewer = storyComms || storyFinal;
+  var dataBank = boOrEd || isMne || storyReviewer || !!flags.is_databank;
   var flag = function () {
     var _ref345 = _asyncToGenerator(_regeneratorRuntime().mark(function _callee138(col) {
       var r, d;
@@ -29292,10 +29451,10 @@ function StaffPortal(_ref343) {
             return _context140.abrupt("return");
           case 7:
             _context140.next = 9;
-            return Promise.all([flag('is_hr'), flag('is_ed'), flag('is_security'), flag('is_mne'), flag('is_story_reviewer'), flag('is_story_publisher'), flag('is_job_poster')]);
+            return Promise.all([flag('is_hr'), flag('is_ed'), flag('is_security'), flag('is_mne'), flag('is_story_reviewer'), flag('is_story_publisher'), flag('is_job_poster'), flag('is_databank')]);
           case 9:
             _yield$Promise$all23 = _context140.sent;
-            _yield$Promise$all24 = _slicedToArray(_yield$Promise$all23, 7);
+            _yield$Promise$all24 = _slicedToArray(_yield$Promise$all23, 8);
             hr = _yield$Promise$all24[0];
             ed = _yield$Promise$all24[1];
             sec = _yield$Promise$all24[2];
@@ -29305,6 +29464,7 @@ function StaffPortal(_ref343) {
             jbp = _yield$Promise$all24[6];
             setFlags({
               is_job_poster: !!jbp,
+              is_databank: !!_yield$Promise$all24[7],
               is_hr: !!hr,
               is_ed: !!ed,
               is_security: !!sec,
@@ -30428,6 +30588,9 @@ function StaffPortal(_ref343) {
       notify: notify,
       onBack: toHr
     });
+    if (dataBank && screen === 'databank') return React.createElement(DataBankScreen, {
+      onBack: back
+    });
     if (storyReviewer && screen === 'storyreview') return React.createElement(StoryReview, {
       user: user,
       comms: storyComms,
@@ -30806,6 +30969,14 @@ function StaffPortal(_ref343) {
     g: G.cyan,
     go: function go() {
       return setScreen('mande');
+    }
+  }, dataBank && {
+    t: 'Data Bank',
+    s: 'Our results in plain words, and the annual impact report',
+    icon: 'fa-chart-column',
+    g: G.emerald,
+    go: function go() {
+      return setScreen('databank');
     }
   }, secAccess && {
     t: 'Security Portal',
@@ -37289,7 +37460,7 @@ function HRProfileEdit(_ref440) {
     onDone: onDone
   })));
 }
-var ACCESS_FLAGS = [['is_hr', 'HR', 'Opens the HR Portal'], ['is_mne', 'M&E', 'Opens the M&E Portal and Field Reports'], ['is_security', 'Security', 'Opens the Security Portal: field trip monitoring and login logs'], ['is_job_poster', 'Job adverts', 'Writes, publishes and takes down job adverts on the website'], ['is_story_reviewer', 'Story reviewer', 'Reviews Stories from the Field before they go to the website (comms)'], ['is_story_publisher', 'Story publisher', 'Comms lead: approves and publishes other staff\'s stories and website news. Her own still go to the supervisor'], ['remote_timesheet', 'Remote timesheet', 'No office to clock in at: the day is recorded from portal use'], ['is_ed', 'ED', 'Executive Director rights: contracts, approvals and the HR Portal']];
+var ACCESS_FLAGS = [['is_databank', 'Data Bank', 'Sees the Data Bank dashboard and the impact report, for Programmes and Grants. Comms and M&E already see it'], ['is_hr', 'HR', 'Opens the HR Portal'], ['is_mne', 'M&E', 'Opens the M&E Portal and Field Reports'], ['is_security', 'Security', 'Opens the Security Portal: field trip monitoring and login logs'], ['is_job_poster', 'Job adverts', 'Writes, publishes and takes down job adverts on the website'], ['is_story_reviewer', 'Story reviewer', 'Reviews Stories from the Field before they go to the website (comms)'], ['is_story_publisher', 'Story publisher', 'Comms lead: approves and publishes other staff\'s stories and website news. Her own still go to the supervisor'], ['remote_timesheet', 'Remote timesheet', 'No office to clock in at: the day is recorded from portal use'], ['is_ed', 'ED', 'Executive Director rights: contracts, approvals and the HR Portal']];
 function PortalAccessCard(_ref442) {
   var staff = _ref442.staff,
     notify = _ref442.notify;
@@ -37798,6 +37969,65 @@ function ArchiveStaffCard(_ref450) {
     },
     className: "px-4 py-2 rounded-xl text-sm text-gray-600"
   }, "Cancel"))));
+}
+function DataBankScreen(props) {
+  var ref = React.useRef(null);
+  var _e = useState(''), err = _e[0], setErr = _e[1];
+  useEffect(function () {
+    var alive = true;
+    var fail = function fail(e) {
+      if (alive) setErr(/does not exist|schema cache|could not find/i.test(e && e.message || '') ? 'The Data Bank is not set up yet: run its file in the Staff Portal project.' : e && e.message || 'The Data Bank did not open. Refresh the page and try again.');
+    };
+    if (!window.mountDataBank) {
+      fail({
+        message: 'This browser is too old to open the Data Bank. Update it, or use Chrome.'
+      });
+      return;
+    }
+    try {
+      window.mountDataBank(ref.current, {
+        rpc: function rpc(n, a) {
+          return supabaseClient.rpc(n, a);
+        },
+        kobo: function kobo(b) {
+          return supabaseClient.functions.invoke('kobo-refresh', {
+            body: b
+          }).then(function (r) {
+            return r.error && !r.data ? {
+              error: {
+                message: 'The Kobo link is not set up in Supabase yet, or it did not answer.'
+              }
+            } : r;
+          });
+        },
+        stories: function stories() {
+          return supabaseClient.from('field_stories').select('id,title,summary,location').eq('status', 'published').limit(60).then(function (r) {
+            return r.data || [];
+          });
+        }
+      })["catch"](fail);
+    } catch (e) {
+      fail(e);
+    }
+    return function () {
+      alive = false;
+    };
+  }, []);
+  return React.createElement("div", {
+    className: "min-h-screen p-4 md:p-8"
+  }, React.createElement("div", {
+    className: "max-w-6xl mx-auto"
+  }, React.createElement(PortalBack, {
+    onBack: props.onBack,
+    label: "Back"
+  }), err && React.createElement("div", {
+    className: "glass rounded-2xl p-6 text-sm text-red-700"
+  }, err), React.createElement("div", {
+    ref: ref,
+    style: {
+      display: err ? 'none' : 'block'
+    }
+  })));
 }
 ReactDOM.render(React.createElement(App, null), document.getElementById('root'));
 </script>
